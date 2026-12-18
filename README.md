@@ -14,15 +14,15 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: rebasedinc/subrosa-action@v0.1.0
+      - uses: rebasedinc/subrosa-action@v0.3.0
 ```
 
-The default command is `sr ci`. The action checks the signature, version, and source revision of Subrosa 0.1.0 before running it. [CLI release](https://github.com/rebasedinc/subrosa/releases/tag/subrosa-v0.1.0)
+The default command is `sr ci`. The action checks the signature, version, and source revision of Subrosa 0.3.0 before running it. [CLI release](https://github.com/rebasedinc/subrosa/releases/tag/subrosa-v0.3.0)
 
 | Input | Default | Purpose |
 | --- | --- | --- |
 | `run` | `ci` | Pass arguments to `sr`, such as `ci --locked`. Separate arguments with spaces. |
-| `version` | `0.1.0` | Select a signed CLI release. |
+| `version` | `0.3.0` | Select a signed CLI release. |
 | `remote` | Environment variable `SUBROSA_REMOTE` | Configure the endpoint and public verifier for a shared build store. |
 | `handoff` | `libraries` | Match one protected build to its signing job. Give each producer a distinct label. |
 | `submit-dependencies` | `false` | Submit a dependency snapshot on default-branch pushes. This needs `contents: write`. |
@@ -31,6 +31,7 @@ To use a repository variable for the team store, set `remote: ${{ vars.SUBROSA_R
 
 Use the same action revision, CLI version, and `handoff` value for `build --release` and `store publish`.
 For a matrix, use a label such as `${{ matrix.os }}` in both jobs. Give only the signing job the signing key.
-The default CLI release shares libraries on macOS Arm64. Linux and Windows need a CLI release that supports their native libraries.
+Subrosa 0.3.0 supports sharing eligible libraries on macOS Arm64, GNU/Linux and Windows x64.
+Linux producers need Landlock ABI 3 or later.
 
 For scheduled dependency updates, call `.github/workflows/dependency-updates.yml` from this repository. Pin the action or reusable workflow to its full commit when your organization requires immutable references. [Subrosa CI guide](https://subrosa.sh/docs/guides/ci)

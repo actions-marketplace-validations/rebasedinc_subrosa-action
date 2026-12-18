@@ -12,6 +12,6 @@ jobs:
           persist-credentials: false
       - name: Create a Cargo project
         run: cargo init --quiet --vcs none --lib --name consumer .
-      - uses: rebasedinc/subrosa-action@v0.1.0
+      - uses: $/
       - name: Verify the installed release
-        run: test "$(sr --version)" = 'subrosa 0.1.0 (c2aeb142d5381054eb7516235b3125552165c550)'
+        run: test "$(sr --version)" = 'subrosa 0.3.0 (7111785295d47628fe6aa2b56f0b8eb29369a42d)'
