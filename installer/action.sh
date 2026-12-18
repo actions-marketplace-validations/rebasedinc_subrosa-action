@@ -9,12 +9,13 @@ fail() {
 case ${1:-} in
 install)
     here=$(dirname "$0")
-    release=0.1.0
+    release=0.3.0
     VERSION=${VERSION:-$release}
-    REVISION=
-    if [ "$VERSION" = "$release" ]; then
-        REVISION=c2aeb142d5381054eb7516235b3125552165c550
-    fi
+    case $VERSION in
+        "$release") REVISION=7111785295d47628fe6aa2b56f0b8eb29369a42d ;;
+        0.1.0) REVISION=c2aeb142d5381054eb7516235b3125552165c550 ;;
+        *) REVISION= ;;
+    esac
     log=$RUNNER_TEMP/subrosa-install.log
     if [ "$RUNNER_OS" = Windows ]; then
         bin=$RUNNER_TEMP\\subrosa-bin

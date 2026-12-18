@@ -8,8 +8,8 @@ inputs:
     description: The arguments of sr, as words separated by spaces. No word is a glob.
     default: ci
   version:
-    description: The version of sr to install. Defaults to the signed Subrosa 0.1.0 release.
-    default: ''
+    description: The version of sr to install. Defaults to the signed Subrosa 0.3.0 release.
+    default: '0.3.0'
   remote:
     description: The record endpoint and public verifier for shared libraries. Defaults to the SUBROSA_REMOTE environment variable.
     default: ''
